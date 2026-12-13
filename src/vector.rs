@@ -570,9 +570,9 @@ impl<'a> MixedIntraMacroblocks<'a> {
         // group covers exactly 32 macroblocks unless the strip's
         // macroblock count is exhausted before 32.")
         let group_size = (self.mb_count - self.next_mb).min(32);
-        for bit_pos in 0..group_size {
+        for (bit_pos, kind) in self.group_kinds[..group_size].iter_mut().enumerate() {
             let mask = 1u32 << (31 - bit_pos);
-            self.group_kinds[bit_pos] = flag & mask != 0;
+            *kind = flag & mask != 0;
         }
         self.group_kinds_len = group_size as u8;
         self.group_cursor = 0;

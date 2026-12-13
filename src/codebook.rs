@@ -362,9 +362,9 @@ fn apply_full(
             "full-replace codebook has {n} entries (> 256 max)"
         )));
     }
-    for i in 0..n {
+    for (i, entry) in cb.entries[..n].iter_mut().enumerate() {
         let off = i * entry_size;
-        cb.entries[i] = read_entry(_kind.mode, &payload[off..off + entry_size]);
+        *entry = read_entry(_kind.mode, &payload[off..off + entry_size]);
     }
     Ok(())
 }
@@ -423,9 +423,9 @@ pub fn encode_full_chunk(kind: CodebookChunkKind, cb: &Codebook, n: usize, out: 
     out.extend_from_slice(&chunk_size.to_be_bytes());
     let start = out.len();
     out.resize(start + payload_size, 0);
-    for i in 0..n {
+    for (i, entry) in cb.entries[..n].iter().enumerate() {
         let off = start + i * entry_size;
-        write_entry(kind.mode, &cb.entries[i], &mut out[off..off + entry_size]);
+        write_entry(kind.mode, entry, &mut out[off..off + entry_size]);
     }
 }
 

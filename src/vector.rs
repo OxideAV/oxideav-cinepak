@@ -280,7 +280,7 @@ pub struct V1MacroblockEntry {
 /// `next()` yields one [`V1MacroblockEntry`] per byte of the payload
 /// until exhaustion. [`Iterator::size_hint`] reports the exact
 /// remaining count; [`ExactSizeIterator`] is implemented so callers
-/// can call [`Iterator::len`] without consuming the iterator.
+/// can call [`ExactSizeIterator::len`] without consuming the iterator.
 #[derive(Debug)]
 pub struct V1OnlyMacroblocks<'a> {
     /// Chunk payload slice; length equals `mb_count` after the §3.1

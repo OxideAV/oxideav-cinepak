@@ -593,7 +593,7 @@ pub fn encode_rgb24(rgb: &[u8], width: u32, height: u32, opts: EncoderOptions) -
 ///
 /// `candidates` must be non-empty and each entry in
 /// `1..=(height / 4)`; any value outside that range is silently
-/// clamped by [`plan_strips`].
+/// clamped by `plan_strips`.
 ///
 /// The picker is useful when the optimal strip count varies with
 /// frame content (e.g., uniform colour favours 1 strip; vertical

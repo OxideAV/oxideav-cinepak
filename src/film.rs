@@ -10,7 +10,7 @@
 //! - [`FilmHeader`] — the outer header (signature, length, version).
 //! - [`Fdsc`] — the File Description chunk (codec FOURCC + dims +
 //!   audio metadata).
-//! - [`Stab`] — the Sample Table chunk (per-sample offsets, lengths,
+//! - `Stab` — the Sample Table chunk (per-sample offsets, lengths,
 //!   keyframe bits, timestamps).
 //! - [`FilmDemuxer::parse`] — parse a complete header buffer (the
 //!   first `header_length` bytes of a `.cpk` file) and return the
